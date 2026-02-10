@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For You ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(#ffd6e8, #fff0f6);
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .gift {
+      font-size: 110px;
+      animation: bounce 1s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .teddy {
+      display: none;
+      font-size: 140px;
+      animation: pop 0.6s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0); }
+      to { transform: scale(1); }
+    }
+
+    .msg {
+      margin-top: 15px;
+      font-size: 24px;
+      color: #d6336c;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container" onclick="openGift()">
+  <div class="gift" id="gift">🎁</div>
+  <div class="teddy" id="teddy">🧸</div>
+  <div class="msg" id="msg">Click the gift 🎁</div>
+</div>
+
+<audio id="music">
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  function openGift() {
+    document.getElementById("gift").style.display = "none";
+    document.getElementById("teddy").style.display = "block";
+    document.getElementById("msg").innerText =
+      "This teddy is for you ❤️ I’m always with you 🤗";
+    document.getElementById("music").play();
+  }
+</script>
+
+</body>
+</html>
